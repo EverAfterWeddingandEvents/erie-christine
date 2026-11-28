@@ -527,6 +527,30 @@
     <p class="label">12 · 28 · 2026</p>
   </footer>
 
+  <!-- ============ Floating music player (song and settings: MUSIC at the top of js/script.js) ============ -->
+  <aside class="music" id="music" aria-label="Music" hidden>
+    <button class="music__btn" id="musicBtn" type="button">
+      <!-- the label slides out beside the record: on load, on hover, and when the song starts or stops -->
+      <span class="music__label" aria-hidden="true">
+        <span class="music__eq"><i></i><i></i><i></i><i></i></span>
+        <span class="music__text">
+          <small id="musicHint">Play our song</small>
+          <span class="music__song"><b id="musicTitle"></b><em id="musicArtist"></em></span>
+        </span>
+      </span>
+      <!-- the ring is the song's progress -->
+      <svg class="music__ring" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30.5"/>
+        <circle class="music__progress" id="musicProgress" cx="32" cy="32" r="30.5" pathLength="100"/>
+      </svg>
+      <span class="music__disc" aria-hidden="true"></span>
+      <span class="music__hub" aria-hidden="true">
+        <svg class="music__play" viewBox="0 0 24 24"><path d="M8.500 5.200v13.600a.8.8 0 0 0 1.220.680l10.800-6.800a.8.8 0 0 0 0-1.360L9.720 4.520a.8.8 0 0 0-1.220.680z"/></svg>
+        <svg class="music__pause" viewBox="0 0 24 24"><rect x="6" y="4.500" width="4.200" height="15" rx="1"/><rect x="13.800" y="4.500" width="4.200" height="15" rx="1"/></svg>
+      </span>
+    </button>
+  </aside>
+
   <script src="js/script.js"></script>
 </body>
 </html>

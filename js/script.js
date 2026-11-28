@@ -17,6 +17,20 @@ const RSVP_URL = "https://script.google.com/macros/s/AKfycbwm_oP8T1fg1lAFfLi5TvZ
    As it should read, e.g. "November 28, 2026". Leave "" to show no date. */
 const RSVP_BY = "";
 
+/* ---------- Music ----------
+   The song behind the floating player (bottom right). Set file to "" for no music.
+   - volume: 0 to 1, how loud the song settles after it fades in.
+   - autoStart: the song begins softly the first time a guest taps or clicks anywhere
+     on the page (no browser lets a page make sound before that). A guest who pauses
+     it is remembered, and it will not start on its own for them again. */
+const MUSIC = {
+  file: "audio/daylight.mp3",
+  title: "Daylight",
+  artist: "Taylor Swift",
+  volume: 0.7,
+  autoStart: true,
+};
+
 /* ---------- Entourage ----------
    Edit names here. Each group is either:
    - { title, pairs: [[left, right], ...] }   rows of two
@@ -417,6 +431,171 @@ function setUpStory() {
   });
 }
 
+/* Floating music player: a small record, bottom right, that plays the couple's song (MUSIC, at the top). */
+function setUpMusic() {
+  if (!MUSIC.file) return;
+  const box = document.getElementById("music");
+  const button = document.getElementById("musicBtn");
+  const hint = document.getElementById("musicHint");
+  const progress = document.getElementById("musicProgress");
+  document.getElementById("musicTitle").textContent = MUSIC.title;
+  document.getElementById("musicArtist").textContent = MUSIC.artist;
+
+  const song = new Audio();
+  song.preload = "none";                  // nothing is downloaded until the song is played
+  song.loop = true;
+  song.src = MUSIC.file;
+  song.volume = 0.5;
+  const canFade = song.volume === 0.5;    // iPhones and iPads ignore volume, so there the song simply starts and stops
+
+  let wanted = false;                     // the guest wants music, even if it is still loading
+  let audible = false;                    // sound is actually coming out
+  let touched = false;                    // the song has been started at least once
+  let away = false;                       // paused only because the page is in the background
+
+  // a guest who pauses the song is remembered, so it never starts on its own for them
+  const OFF_KEY = "music-off";
+  const optedOut = () => { try { return localStorage.getItem(OFF_KEY) === "1"; } catch { return false; } };
+  const rememberChoice = (off) => {
+    try { if (off) localStorage.setItem(OFF_KEY, "1"); else localStorage.removeItem(OFF_KEY); } catch { /* private window */ }
+  };
+
+  const render = () => {
+    box.classList.toggle("is-playing", wanted && audible);
+    box.classList.toggle("is-loading", wanted && !audible);
+    box.classList.toggle("is-touched", touched);
+    button.setAttribute("aria-label", wanted ? "Pause the music" : `Play our song: ${MUSIC.title} by ${MUSIC.artist}`);
+    hint.textContent = wanted ? "Now playing" : touched ? "Paused" : "Play our song";
+  };
+
+  // show the label beside the record for a moment
+  let peekTimer = 0;
+  const peek = (ms) => {
+    box.classList.add("is-open");
+    clearTimeout(peekTimer);
+    peekTimer = setTimeout(() => box.classList.remove("is-open"), ms);
+  };
+
+  let fadeFrame = 0;
+  const fadeTo = (target, ms, then) => {
+    cancelAnimationFrame(fadeFrame);
+    if (!canFade) { if (then) then(); return; }
+    const from = song.volume;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / ms, 1);
+      song.volume = from + (target - from) * t;
+      if (t < 1) fadeFrame = requestAnimationFrame(step);
+      else if (then) then();
+    };
+    fadeFrame = requestAnimationFrame(step);
+  };
+
+  // resolves true once the song is playing, false if the browser would not allow it
+  const play = async () => {
+    cancelAnimationFrame(fadeFrame);
+    wanted = true;
+    render();
+    try {
+      if (song.paused && canFade) song.volume = 0;
+      await song.play();
+    } catch {
+      wanted = false;
+      render();
+      return false;
+    }
+    if (!wanted) { song.pause(); return false; }   // paused again while it was loading
+    touched = true;
+    render();
+    fadeTo(MUSIC.volume, 1800);
+    return true;
+  };
+  const stop = () => {
+    wanted = false;
+    render();
+    fadeTo(0, 450, () => song.pause());
+  };
+
+  song.addEventListener("playing", () => { audible = true; render(); });
+  song.addEventListener("waiting", () => { audible = false; render(); });
+  song.addEventListener("pause", () => {
+    audible = false;
+    if (wanted && !away) wanted = false;            // paused from outside the page (headphones, lock screen, a call)
+    render();
+  });
+  song.addEventListener("play", () => {
+    if (wanted) return;                             // started from outside the page
+    wanted = touched = true;
+    if (canFade) song.volume = MUSIC.volume;
+    render();
+  });
+  song.addEventListener("timeupdate", () => {
+    if (!audible && !song.paused) { audible = true; render(); }   // some browsers skip "playing" after a short stall
+    if (song.duration) progress.style.strokeDashoffset = (100 - (song.currentTime / song.duration) * 100).toFixed(2);
+  });
+  song.addEventListener("error", () => { box.hidden = true; });   // no song file: no player
+
+  button.addEventListener("click", () => {
+    if (wanted) { stop(); rememberChoice(true); }
+    else { play(); rememberChoice(false); }
+    peek(3200);
+  });
+
+  // quiet while the page is in the background, and back again on return
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (!wanted) return;
+      away = true;
+      cancelAnimationFrame(fadeFrame);
+      song.pause();
+    } else if (away) {
+      away = false;
+      play();
+    }
+  });
+
+  // song details and play/pause on the lock screen and on headphone buttons
+  if ("mediaSession" in navigator && "MediaMetadata" in window) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: MUSIC.title,
+      artist: MUSIC.artist,
+      album: "Erie & Christine",
+      artwork: [{ src: "images/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    });
+    navigator.mediaSession.setActionHandler("play", () => { play(); });
+    navigator.mediaSession.setActionHandler("pause", stop);
+  }
+
+  // the first tap or click anywhere on the page starts the song
+  if (MUSIC.autoStart && !optedOut()) {
+    const listen = (on) => ["click", "keydown"].forEach((type) =>
+      document[on ? "addEventListener" : "removeEventListener"](type, begin, true));
+    const begin = async (event) => {
+      if (box.contains(event.target)) { listen(false); return; }   // straight to the player: the button takes over
+      if (wanted) return;
+      if (await play()) { listen(false); peek(4200); }
+    };
+    listen(true);
+  }
+
+  render();
+  box.hidden = false;
+
+  // a first, brief "Play our song": straight away where there is room beside the hero,
+  // and on phones once the guest has scrolled past the hero's wording
+  const invite = () => { if (!touched) peek(6000); };
+  if (window.matchMedia("(min-width: 700px)").matches) {
+    setTimeout(invite, 2600);
+  } else {
+    const onScroll = () => {
+      if (window.scrollY < window.innerHeight * 0.6) return;
+      window.removeEventListener("scroll", onScroll);
+      invite();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+}
+
 function scatterStars() {
   const layer = document.getElementById("stars");
   for (let i = 0; i < 34; i++) {
@@ -431,6 +610,7 @@ frameSections();
 setUpNav();
 setUpMenu();
 setUpStory();
+setUpMusic();
 scatterStars();
 startCountdown();
 setUpRsvp();
