@@ -33,14 +33,13 @@ const ENTOURAGE = [
     pairs: [
       ["Mr. Vincent Gerald P. Agnis", "Mrs. Anna Jade T. Agnis"],
       ["Mr. Merel Osorio", "Mrs. Lenie J. Osorio"],
-      ["Mrs. Edna Huffman", "Engr. Artemio"],
+      ["Mrs. Edna M. Huffman", "Engr. Artemio L. Malinao"],
       ["Mr. Isidro J. Malinao", "Mrs. Evangeline E. Malinao"],
       ["Mr. Nelson J. Malinao", "Mrs. Clara L. Malinao"],
       ["Mr. Antonio Ronald A. Villacrusis", "Mrs. Merlyn M. Villacrusis"],
       ["Mr. Eroll T. Jutba", "Mrs. Jenita M. Jutba"],
       ["Mr. Ursilito G. Piñero", "Mrs. Juanita O. Piñero"],
       ["Mr. Eleuterio G. Piñero", "Mrs. Maria Ana N. Piñero"],
-      ["Mr. Julie G. Piñero", "Mrs. Dina A. Piñero"],
       ["Mr. Jose Voltaire G. Piñero", "Mrs. Beverly A. Piñero"],
       ["Engr. Roy B. Lerin", "Mrs. Emelie R. Lerin"],
       ["LTC. Ericson C. Bulosan, INF (GSC) PA", "Mrs. Cherry T. Bulosan"],
@@ -56,7 +55,7 @@ const ENTOURAGE = [
     title: "Secondary Sponsors",
     columns: [
       { role: "To Light Our Path", names: ["Nikko J. Balmoria", "Chesca Mae G. Balmoria"] },
-      { role: "To Clothe Us as One", names: ["Atty. Leo Lapinig", "Mrs. Iveanne Therese Lapinig"] },
+      { role: "To Clothe Us as One", names: ["Atty. Leo Karyll C. Lapinig", "Mrs. Iveanne Therese M. Lapinig"] },
       { role: "To Bind Us Together", names: ["Mr. Keon Bryce R. Bantilan", "Mrs. Micah Cresa Mae A. Bantilan"] },
     ],
   },
@@ -65,24 +64,24 @@ const ENTOURAGE = [
       {
         role: "Groomsmen",
         names: [
-          "Emanuel Lacaya",
+          "Emanuel E. Lacaya",
           "Prince Michael Vincent T. Agnis",
           "John Erie Dominic M. Piñero",
           "Jian Oiram Eire M. Piñero",
           "Prince Erie Philip M. Piñero",
           "Iñaki Zeus V. Reinante",
-          "Zaar Ligayo",
+          "Zaar Carlo M. Ligayo",
         ],
       },
       {
         role: "Bridesmaids",
         names: [
           "Maria Mercedita T. Acebo",
-          "Goldee Lynn Gallopin",
-          "Alora Bacarat",
-          "Ana Marie Mandao",
+          "Goldee Lynn C. Gallopin",
+          "Alora A. Bacarat",
+          "Ana Marie C. Mandao",
           "Princess Diane Jade T. Agnis",
-          "Alexe Luce",
+          "Alexe A. Luce",
           "Mariel Lyra M. Piñero",
           "Kaye M. Villacrusis",
         ],
@@ -93,7 +92,7 @@ const ENTOURAGE = [
     title: "Bearers",
     columns: [
       { role: "Bible", names: ["Ivan Vince Jude E. Malinao"] },
-      { role: "Ring", names: ["Dicson A. Piñero"] },
+      { role: "Ring", names: ["Apollo E. Gallega, Jr."] },
       { role: "Coins", names: ["Ian Mark Llyod E. Malinao"] },
     ],
   },
@@ -103,7 +102,7 @@ const ENTOURAGE = [
       {
         names: [
           "Hannah Leah M. Piñero",
-          "Angel Faith",
+          "Angel Faith R. Navaja",
           "Rihanna Welz V. Reinante",
           "Ana Lyka M. Piñero",
           "Kirsteen Miles M. Jutba",
