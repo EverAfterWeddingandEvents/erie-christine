@@ -566,27 +566,39 @@ a.btn:not([href]) { opacity: .5; pointer-events: none; }
    Dress code
    ========================================================== */
 #dress .panel__inner { padding-top: clamp(84px, 22vw, 124px); }
-.palette {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 76px)); justify-content: center;
-  gap: clamp(8px, 2.6vw, 22px); width: 100%; margin-top: clamp(26px, 6vw, 38px);
+.attire__head { margin-top: clamp(30px, 7vw, 44px); }
+.attire__head::after { content: ""; display: block; width: 44px; height: 1px; margin: 12px auto 0; background: var(--line); }
+.attire__lead { margin-top: 14px; }
+.attire { width: 100%; margin-top: clamp(18px, 4.5vw, 28px); }
+.attire figure { margin: 0; min-width: 0; }
+.attire img { display: block; filter: drop-shadow(0 8px 7px rgba(74, 20, 24, .2)); }
+
+/* Sponsors: both figures share one height, so they stand at the same scale */
+.attire--pair { display: flex; justify-content: center; align-items: flex-end; gap: clamp(18px, 7vw, 64px); }
+.attire--pair figure { display: grid; justify-items: center; gap: 10px; }
+.attire--pair img { height: clamp(190px, 54vw, 300px); width: auto; }
+.attire--pair figcaption { display: grid; gap: 2px; min-width: 6.5em; }
+.attire--pair b { font-family: var(--script); font-weight: 400; font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1; color: var(--head); }
+.attire--pair span { font-style: italic; font-size: 1.08rem; }
+
+/* Guests: gowns above shirts on phones, side by side on wide screens */
+.attire--guests { display: flex; flex-direction: column; align-items: center; gap: clamp(26px, 6vw, 36px); max-width: 560px; }
+.attire--guests img { width: 100%; height: auto; }
+.attire__ladies { width: 100%; }
+.attire__gents { width: 82%; }
+.shades {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 10px;
+  font-weight: 600; font-size: clamp(.68rem, 2.9vw, .92rem); line-height: 1.12; color: var(--label);
 }
-.palette li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; min-width: 0; }
-.swatch {
-  position: relative; overflow: hidden;
-  width: 100%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .28), transparent 55%), var(--c);
-  box-shadow: 0 10px 18px -6px rgba(74, 20, 24, .45), inset 0 -3px 8px rgba(40, 6, 12, .18);
-  transition: transform .7s var(--ease);
+/* one word per line, so every name breaks the same way */
+.shades li { padding-inline: 1px; word-spacing: 100vw; }
+/* the gowns' skirts run wider than the row of figures: inset the names to sit under each one */
+.attire__ladies .shades { padding-inline: 10%; }
+@media (min-width: 760px) {
+  .attire--guests { flex-direction: row; align-items: flex-start; justify-content: center; gap: 20px; max-width: none; }
+  .attire__ladies { flex: 1500 1 0; width: auto; }
+  .attire__gents { flex: 1112 1 0; width: auto; }
 }
-.palette li:hover .swatch { transform: translateY(-6px) scale(1.05); }
-.swatch::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .6) 50%, transparent 65%);
-  transform: translateX(-120%);
-}
-.palette li.is-in .swatch::after { animation: sheen 1.6s var(--ease) calc(var(--d, 0s) + .5s) 1; }
-@keyframes sheen { to { transform: translateX(120%); } }
-.palette b { font-weight: 600; font-size: clamp(.48rem, 2.1vw, .68rem); letter-spacing: .08em; text-transform: uppercase; color: var(--label); white-space: nowrap; }
 
 /* Wax seal */
 .seal {
