@@ -369,6 +369,33 @@ function setUpRsvp() {
   });
 }
 
+/* Gift guide: one QR code at a time, chosen with the bank picker. */
+function setUpGifts() {
+  const box = document.getElementById("gift");
+  if (!box) return;
+  const tabs = [...box.querySelectorAll('[role="tab"]')];
+  const show = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => show(tab));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      show(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+  box.classList.add("is-tabbed");
+  show(tabs[0]);
+}
+
 /* Nav bar: clear over the hero photo, a solid bar once you scroll,
    and the link of the section you are reading is underlined. */
 function setUpNav() {
@@ -610,6 +637,7 @@ frameSections();
 setUpNav();
 setUpMenu();
 setUpStory();
+setUpGifts();
 setUpMusic();
 scatterStars();
 startCountdown();

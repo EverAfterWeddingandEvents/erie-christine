@@ -166,6 +166,7 @@
       <li><a href="#details">Details</a></li>
       <li><a href="#location">Location</a></li>
       <li><a href="#dress">Dress Code</a></li>
+      <li><a href="#gifts">Gifts</a></li>
       <li><a href="#reminders">Reminders</a></li>
       <li><a class="nav__rsvp" href="#rsvp">RSVP</a></li>
     </ul>
@@ -186,8 +187,9 @@
       <li style="--i:3"><a href="#details">Wedding Details</a></li>
       <li style="--i:4"><a href="#location">Our Location</a></li>
       <li style="--i:5"><a href="#dress">Dress Code</a></li>
-      <li style="--i:6"><a href="#reminders">Reminders</a></li>
-      <li style="--i:7"><a href="#rsvp">RSVP</a></li>
+      <li style="--i:6"><a href="#gifts">Gift Guide</a></li>
+      <li style="--i:7"><a href="#reminders">Reminders</a></li>
+      <li style="--i:8"><a href="#rsvp">RSVP</a></li>
     </ul>
     <p class="menu__date">12 · 28 · 2026</p>
   </nav>
@@ -442,6 +444,52 @@
           <svg class="divider reveal" aria-hidden="true"><use href="#orn-divider"/></svg>
           <p class="quote quote--small reveal">Kindly refrain<br>from wearing black.</p>
           <img class="seal reveal" src="images/seal.webp" width="360" height="360" alt="" aria-hidden="true" draggable="false" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Gift guide ============ -->
+    <!-- The QR images are redrawn from the couple's InstaPay codes; each one was checked
+         to scan to exactly the same payment details as the original. -->
+    <section class="panel panel--dark" id="gifts">
+      <div class="panel__inner">
+        <div class="panel__body">
+          <svg class="crest reveal" aria-hidden="true"><use href="#orn-crest"/></svg>
+          <h2 class="title reveal" style="--d:.08s">Gift Guide</h2>
+          <p class="lead reveal" style="--d:.14s">Your presence on our special day is already the greatest gift we could ask for.</p>
+          <p class="lead reveal" style="--d:.2s">But if you wish to give, we sincerely appreciate cash gifts as we begin this new chapter together.</p>
+          <p class="lead reveal" style="--d:.26s">Your thoughtfulness and love mean so much to us.</p>
+          <svg class="divider reveal" aria-hidden="true"><use href="#orn-divider"/></svg>
+
+          <div class="gift reveal" id="gift">
+            <div class="gift__tabs" role="tablist" aria-label="Choose a bank or e-wallet">
+              <button type="button" role="tab" id="gift-tab-gcash" aria-controls="gift-gcash" aria-selected="true">GCash</button>
+              <button type="button" role="tab" id="gift-tab-landbank" aria-controls="gift-landbank" aria-selected="false">Landbank</button>
+              <button type="button" role="tab" id="gift-tab-maribank" aria-controls="gift-maribank" aria-selected="false">MariBank</button>
+            </div>
+            <div class="gift__card" role="tabpanel" id="gift-gcash" aria-labelledby="gift-tab-gcash">
+              <img src="images/gift-gcash.png" width="944" height="944" alt="GCash QR code for Erie Samuel Pi&ntilde;ero" draggable="false" loading="lazy">
+              <p class="gift__bank">GCash</p>
+              <p class="gift__name">Erie Samuel Pi&ntilde;ero</p>
+              <p class="gift__acct">via InstaPay</p>
+              <a class="btn btn--small" href="images/gift-gcash.png" download="Erie-and-Christine-GCash-QR.png"><span>Save QR</span></a>
+            </div>
+            <div class="gift__card" role="tabpanel" id="gift-landbank" aria-labelledby="gift-tab-landbank">
+              <img src="images/gift-landbank.png" width="880" height="880" alt="Landbank QR code for Erie Samuel Pi&ntilde;ero" draggable="false" loading="lazy">
+              <p class="gift__bank">Landbank</p>
+              <p class="gift__name">Erie Samuel Pi&ntilde;ero</p>
+              <p class="gift__acct">Account ending in 4703</p>
+              <a class="btn btn--small" href="images/gift-landbank.png" download="Erie-and-Christine-Landbank-QR.png"><span>Save QR</span></a>
+            </div>
+            <div class="gift__card" role="tabpanel" id="gift-maribank" aria-labelledby="gift-tab-maribank">
+              <img src="images/gift-maribank.png" width="880" height="880" alt="MariBank QR code for Erie Samuel Pi&ntilde;ero" draggable="false" loading="lazy">
+              <p class="gift__bank">MariBank</p>
+              <p class="gift__name">Erie Samuel Pi&ntilde;ero</p>
+              <p class="gift__acct">Account ending in 3889</p>
+              <a class="btn btn--small" href="images/gift-maribank.png" download="Erie-and-Christine-MariBank-QR.png"><span>Save QR</span></a>
+            </div>
+          </div>
+          <p class="gift__note reveal">Scan with any bank or e-wallet app that accepts InstaPay. On your phone, save the QR and upload it in your app.</p>
         </div>
       </div>
     </section>

@@ -609,6 +609,37 @@ a.btn:not([href]) { opacity: .5; pointer-events: none; }
 }
 
 /* ==========================================================
+   Gift guide
+   ========================================================== */
+#gifts .lead { max-width: 23em; }
+.gift { width: min(100%, 340px); display: grid; justify-items: center; gap: 18px; }
+.gift__tabs { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 2px; }
+.gift__tabs button {
+  appearance: none; border: 0; background: none; cursor: pointer; border-radius: 999px;
+  padding: 11px 4px; min-height: 44px;
+  font: 600 .72rem/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--label);
+  transition: background .35s, color .35s;
+}
+.gift__tabs button:hover { background: rgba(210, 171, 120, .14); }
+.gift__tabs button:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+.gift__tabs button[aria-selected="true"] { background: var(--gold-lt); color: var(--wine-deep); }
+.gift__card { display: grid; justify-items: center; gap: 4px; width: 100%; }
+.gift__card[hidden] { display: none; }
+.gift__card img {
+  width: min(100%, 250px); height: auto; aspect-ratio: 1; margin-bottom: 12px;
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--line), 0 0 0 6px rgba(30, 4, 9, .35), 0 18px 30px -12px rgba(0, 0, 0, .6);
+}
+.gift__bank { font-weight: 600; font-size: .78rem; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; color: var(--orn); }
+.gift__name { font-size: 1.3rem; line-height: 1.25; color: var(--head); }
+.gift__acct { font-style: italic; font-size: 1rem; }
+.gift__card .btn { margin-top: 14px; }
+.gift__note { max-width: 24em; margin-top: 20px; font-style: italic; font-size: .95rem; line-height: 1.4; opacity: .85; }
+/* without the script every card simply shows, one under another, so the picker is not needed */
+.gift:not(.is-tabbed) .gift__tabs { display: none; }
+.gift:not(.is-tabbed) .gift__card + .gift__card { margin-top: 26px; }
+
+/* ==========================================================
    Important reminders
    ========================================================== */
 .reminders { width: min(100%, 440px); display: grid; gap: clamp(26px, 7vw, 38px); margin-top: clamp(30px, 8vw, 46px); }
