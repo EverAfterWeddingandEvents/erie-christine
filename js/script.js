@@ -34,6 +34,8 @@ const MUSIC = {
 /* ---------- Entourage ----------
    Edit names here. Each group is either:
    - { title, pairs: [[left, right], ...] }   rows of two
+   - { heads: [left, right], pairs: [...] }   rows of two under a heading for each side;
+     leave one side "" for someone who walks alone
    - { title?, columns: [{ role?, names: [...] }, ...] } */
 const ENTOURAGE = [
   {
@@ -74,32 +76,17 @@ const ENTOURAGE = [
     ],
   },
   {
-    columns: [
-      {
-        role: "Groomsmen",
-        names: [
-          "Emanuel E. Lacaya",
-          "Prince Michael Vincent T. Agnis",
-          "John Erie Dominic M. Piñero",
-          "Jian Oiram Eire M. Piñero",
-          "Prince Erie Philip M. Piñero",
-          "Iñaki Zeus V. Reinante",
-          "Zaar Carlo M. Ligayo",
-        ],
-      },
-      {
-        role: "Bridesmaids",
-        names: [
-          "Maria Mercedita T. Acebo",
-          "Goldee Lynn C. Gallopin",
-          "Alora A. Bacarat",
-          "Ana Marie C. Mandao",
-          "Princess Diane Jade T. Agnis",
-          "Alexe A. Luce",
-          "Mariel Lyra M. Piñero",
-          "Kaye M. Villacrusis",
-        ],
-      },
+    // each row is a pair who walk together
+    heads: ["Groomsmen", "Bridesmaids"],
+    pairs: [
+      ["", "Maria Mercedita T. Acebo"],
+      ["Emanuel E. Lacaya", "Goldee Lynn C. Gallopin"],
+      ["Prince Michael Vincent T. Agnis", "Alora A. Bacarat"],
+      ["John Erie Dominic M. Piñero", "Ana Marie C. Mandao"],
+      ["Jian Oiram Eire M. Piñero", "Princess Diane Jade T. Agnis"],
+      ["Prince Erie Philip M. Piñero", "Alexe A. Luce"],
+      ["Iñaki Zeus V. Reinante", "Mariel Lyra M. Piñero"],
+      ["Zaar Carlo M. Ligayo", "Kaye M. Villacrusis"],
     ],
   },
   {
@@ -140,7 +127,8 @@ function renderEntourage() {
     if (group.title) section.append(el("h3", "label ent__title", group.title));
 
     if (group.pairs) {
-      const grid = el("div", "ent__pairs");
+      const grid = el("div", group.heads ? "ent__pairs ent__pairs--headed" : "ent__pairs");
+      if (group.heads) for (const head of group.heads) grid.append(el("h3", "label ent__role", head));
       for (const [left, right] of group.pairs) grid.append(el("span", "", left), el("span", "", right));
       section.append(grid);
     } else {
@@ -366,6 +354,50 @@ function setUpRsvp() {
       form.classList.remove("is-sending");
       say(error.message || "We couldn't send your reply. Please check your connection and try again.", true);
     }
+  });
+}
+
+/* Gallery: tapping a photo opens it large; the arrows, arrow keys or a swipe move between photos. */
+function setUpGallery() {
+  const items = [...document.querySelectorAll(".gallery__item")];
+  const box = document.getElementById("lightbox");
+  if (!items.length || typeof box.showModal !== "function") return;   // older browsers: the links open the photos themselves
+  const photo = document.getElementById("lightboxImg");
+  const count = document.getElementById("lightboxCount");
+  let at = 0;
+  const show = (i) => {
+    at = (i + items.length) % items.length;
+    photo.classList.remove("is-swapping");
+    photo.src = items[at].href;
+    photo.alt = items[at].querySelector("img").alt;
+    void photo.offsetWidth;                 // restart the fade
+    photo.classList.add("is-swapping");
+    count.textContent = `${at + 1} / ${items.length}`;
+  };
+  items.forEach((item, i) => item.addEventListener("click", (event) => {
+    event.preventDefault();
+    show(i);
+    box.showModal();
+  }));
+  box.addEventListener("click", (event) => {
+    const act = event.target.closest("[data-act]")?.dataset.act;
+    if (act === "prev") show(at - 1);
+    else if (act === "next") show(at + 1);
+    else if (act === "close" || event.target !== photo) box.close();   // the close button, or anywhere off the photo
+  });
+  box.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(at - 1);
+    if (event.key === "ArrowRight") show(at + 1);
+  });
+  box.addEventListener("close", () => items[at].focus({ preventScroll: true }));
+  // swipe left or right on the photo
+  let startX = null;
+  box.addEventListener("pointerdown", (event) => { startX = event.clientX; });
+  box.addEventListener("pointerup", (event) => {
+    if (startX === null) return;
+    const moved = event.clientX - startX;
+    startX = null;
+    if (Math.abs(moved) > 50) show(at + (moved < 0 ? 1 : -1));
   });
 }
 
@@ -637,6 +669,7 @@ frameSections();
 setUpNav();
 setUpMenu();
 setUpStory();
+setUpGallery();
 setUpGifts();
 setUpMusic();
 scatterStars();

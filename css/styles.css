@@ -20,7 +20,7 @@
   --error: #a4553f;
 
   --serif: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
-  --script: "Pinyon Script", "Snell Roundhand", cursive;
+  --script: "Allura", "Snell Roundhand", cursive;
 
   --foil: linear-gradient(135deg, #f6e6b8 0%, #d4ad6a 30%, #f9edc9 52%, #c79a58 74%, #f3dfae 100%);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .16 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -301,6 +301,11 @@ a.btn:not([href]) { opacity: .5; pointer-events: none; }
   .nav__links { display: flex; }
   .menu-btn, .menu { display: none; }
 }
+@media (min-width: 1000px) and (max-width: 1199px) { /* nine links on a narrow bar: draw them in a little */
+  .nav__links { gap: 1.3vw; }
+  .nav__links a { font-size: .7rem; letter-spacing: .15em; }
+  .nav__links .nav__rsvp { padding: 8px 14px 8px calc(14px + .15em); }
+}
 
 .menu {
   position: fixed; inset: 0; z-index: 55; overflow: hidden auto;
@@ -361,8 +366,8 @@ a.btn:not([href]) { opacity: .5; pointer-events: none; }
   mask-image: linear-gradient(180deg, #000 60%, rgba(0, 0, 0, .45) 84%, transparent 100%);
 }
 .hero__photo img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 30% 38%;
-  filter: sepia(.3) saturate(.8) contrast(.97);   /* the mockup's soft, warm grade */
+  width: 100%; height: 100%; object-fit: cover; object-position: 43% 38%;
+  filter: sepia(.18) saturate(.9) contrast(.98);   /* a soft, warm grade that sits with the parchment */
   animation: hero-zoom 24s var(--ease) both;
   -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
@@ -449,7 +454,14 @@ a.btn:not([href]) { opacity: .5; pointer-events: none; }
     -webkit-mask-image: linear-gradient(90deg, #000 76%, rgba(0, 0, 0, .5) 90%, transparent 100%);
     mask-image: linear-gradient(90deg, #000 76%, rgba(0, 0, 0, .5) 90%, transparent 100%);
   }
-  .hero__photo img { object-position: 46% 38%; }
+  /* sized by its width, not the column's height, so both of them stay in frame;
+     where that leaves it shorter than the column it melts into the parchment at its foot */
+  .hero__photo img {
+    width: 137%; max-width: none; height: auto; aspect-ratio: 3 / 2; min-height: 84%; max-height: 100%;
+    margin-left: -18%; object-position: 50% 38%;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, .5) 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, .5) 88%, transparent 100%);
+  }
   .hero__vine { top: calc(var(--nav-h) - 22px); left: -20px; height: min(60%, 760px); }
   .hero__card {
     flex: 1 1 0; max-width: 640px;
@@ -515,9 +527,88 @@ a.btn:not([href]) { opacity: .5; pointer-events: none; }
 }
 .story__more { width: 100%; }
 .story__toggle { margin-top: clamp(26px, 6vw, 36px); }
-.story__quote { max-width: 24em; }
-.story__quote cite { display: block; margin-top: 10px; font-family: var(--script); font-style: normal; font-size: 2.1rem; line-height: 1.1; }
-.story__quote cite::before { content: "— "; font-family: var(--serif); font-size: .5em; vertical-align: .3em; }
+
+/* ==========================================================
+   Gallery: four photos in a mosaic. The tall one sets no height
+   of its own; it stretches to match the photos beside it.
+   ========================================================== */
+.gallery {
+  --gap: clamp(8px, 2.2vw, 12px);
+  width: calc(100% + clamp(0px, 6vw, 80px)); flex: none;
+  display: grid; gap: var(--gap);
+  grid-template: "a a" auto "p b" auto "p c" auto / .92fr 1fr;
+  margin: clamp(26px, 6vw, 40px) 0 clamp(22px, 5vw, 40px);   /* the foot clears the frame's corner flourishes */
+}
+.gallery__item {
+  position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 2;
+  border-radius: 3px; background: rgba(30, 4, 9, .5);
+  box-shadow: 0 0 0 1px rgba(210, 171, 120, .6), 0 16px 30px -16px rgba(10, 0, 3, .85);
+  cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+}
+.gallery__item--a { grid-area: a; }
+.gallery__item--b { grid-area: b; }
+.gallery__item--c { grid-area: c; }
+.gallery__item--p { grid-area: p; aspect-ratio: auto; min-height: 0; }
+.gallery__item img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.2s var(--ease), filter .6s;
+  -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none;
+}
+.gallery__item--p img { object-position: 42% 50%; }
+.gallery__item::after { /* a fine line just inside the edge, like a mounted print */
+  content: ""; position: absolute; inset: 6px; pointer-events: none;
+  border: 1px solid rgba(255, 246, 232, .5); border-radius: 1px;
+  transition: inset .6s var(--ease), border-color .6s;
+}
+.gallery__item:hover img, .gallery__item:focus-visible img { transform: scale(1.045); filter: brightness(1.05); }
+.gallery__item:hover::after, .gallery__item:focus-visible::after { inset: 9px; border-color: rgba(255, 246, 232, .8); }
+.gallery__item:focus-visible { outline: 2px solid var(--gold-lt); outline-offset: 3px; }
+
+@media (min-width: 760px) {
+  .gallery { grid-template: "p a a" auto "p b c" auto / 1.38fr 1fr 1fr; }
+}
+
+/* the photo viewer */
+.lightbox {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  --pad-y: clamp(52px, 8vh, 72px); --pad-x: clamp(10px, 5vw, 76px);
+  margin: 0; padding: var(--pad-y) var(--pad-x); border: 0; overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(90, 19, 33, .55), transparent 75%),
+    rgba(24, 3, 8, .96);
+  color: var(--cream);
+}
+.lightbox[open] { display: grid; place-items: center; animation: hero-fade .35s ease both; }
+.lightbox::backdrop { background: rgba(24, 3, 8, .6); }
+.lightbox img {
+  max-width: calc(100vw - 2 * var(--pad-x)); max-height: calc(100vh - 2 * var(--pad-y)); max-height: calc(100dvh - 2 * var(--pad-y));
+  width: auto; height: auto; object-fit: contain;
+  border-radius: 2px; box-shadow: 0 0 0 1px rgba(210, 171, 120, .55), 0 30px 60px -20px #000;
+  user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;
+}
+.lightbox img.is-swapping { animation: hero-fade .45s ease both; }
+.lightbox__count {
+  position: absolute; left: 0; right: 0; bottom: clamp(14px, 3vh, 26px); margin: 0; text-align: center;
+  font-weight: 600; font-size: .74rem; letter-spacing: .3em; padding-left: .3em; color: var(--gold);
+}
+.lightbox__btn {
+  position: absolute; width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+  color: var(--cream); background: rgba(43, 7, 14, .6); border: 1px solid rgba(210, 171, 120, .5); border-radius: 50%;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.lightbox__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lightbox__btn:hover, .lightbox__btn:focus-visible { background: rgba(210, 171, 120, .2); color: #fff3df; border-color: var(--gold-lt); outline: none; }
+.lightbox__btn--close { top: clamp(8px, 2vh, 18px); right: clamp(8px, 2vw, 22px); }
+.lightbox__btn--prev, .lightbox__btn--next { top: 50%; margin-top: -22px; }
+.lightbox__btn--prev { left: clamp(8px, 2vw, 22px); }
+.lightbox__btn--next { right: clamp(8px, 2vw, 22px); }
+@media (max-width: 620px) { /* on phones the arrows sit under the photo, beside the count */
+  .lightbox__btn--prev, .lightbox__btn--next { top: auto; bottom: clamp(4px, 1.5vh, 14px); margin: 0; }
+  .lightbox__btn--prev { left: calc(50% - 96px); }
+  .lightbox__btn--next { right: calc(50% - 96px); }
+}
+html:has(.lightbox[open]) { overflow: hidden; }
 
 /* ==========================================================
    Entourage
@@ -544,6 +635,9 @@ a.btn:not([href]) { opacity: .5; pointer-events: none; }
 .ent__pairs { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 6vw, 48px); }
 .ent__pairs span:nth-child(odd) { text-align: right; }
 .ent__pairs span:nth-child(even) { text-align: left; }
+/* with a heading over each side (groomsmen | bridesmaids), both sides are centred like the lists above */
+.ent__pairs--headed { align-items: center; row-gap: 4px; }
+.ent__pairs.ent__pairs--headed span { text-align: center; }
 
 @media (max-width: 560px) {
   .ent__cols--3 { grid-template-columns: 1fr; }
