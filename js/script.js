@@ -106,7 +106,7 @@ const ENTOURAGE = [
           "Angel Faith R. Navaja",
           "Rihanna Welz V. Reinante",
           "Ana Lyka M. Piñero",
-          "Kirsteen Miles M. Jutba",
+          "Kirsteen Miles J. Malinao",
         ],
       },
     ],
