@@ -52,7 +52,7 @@ const ENTOURAGE = [
       ["Mrs. Edna M. Huffman", "Engr. Artemio L. Malinao"],
       ["Mr. Isidro J. Malinao", "Mrs. Evangeline E. Malinao"],
       ["Mr. Nelson J. Malinao", "Mrs. Clara L. Malinao"],
-      ["Mr. Antonio Ronald A. Villacrusis", "Mrs. Merlyn M. Villacrusis"],
+      ["Mr. Antonio Ronald A. Villacrucis", "Mrs. Merlyn M. Villacrucis"],
       ["Mr. Eroll T. Jutba", "Mrs. Jenita M. Jutba"],
       ["Mr. Ursilito G. Piñero", "Mrs. Juanita O. Piñero"],
       ["Mr. Eleuterio G. Piñero", "Mrs. Maria Ana N. Piñero"],
