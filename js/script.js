@@ -86,7 +86,7 @@ const ENTOURAGE = [
       ["Jian Oiram Eire M. Piñero", "Princess Diane Jade T. Agnis"],
       ["Prince Erie Philip M. Piñero", "Alexe A. Luce"],
       ["Iñaki Zeus V. Reinante", "Mariel Lyra M. Piñero"],
-      ["Zaar Carlo M. Ligayo", "Kaye M. Villacrusis"],
+      ["Zaar Carlo M. Ligayo", "Kaye M. Villacrucis"],
     ],
   },
   {
